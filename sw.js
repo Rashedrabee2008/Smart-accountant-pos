@@ -67,14 +67,14 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-8da65c44'], (function (workbox) { 'use strict';
+define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
 
   self.addEventListener('message', event => {
     if (event.data && event.data.type === 'SKIP_WAITING') {
       self.skipWaiting();
     }
   });
-
+  workbox.clientsClaim();
   /**
    * The precacheAndRoute() method efficiently caches and responds to
    * requests for URLs in the manifest.
@@ -93,7 +93,7 @@ define(['./workbox-8da65c44'], (function (workbox) { 'use strict';
     "url": "index.html",
     "revision": null
   }, {
-    "url": "index-hgH9EAtJ.js",
+    "url": "index-COj0nWzE.js",
     "revision": null
   }, {
     "url": "index-BVEiGjLI.css",
@@ -122,8 +122,13 @@ define(['./workbox-8da65c44'], (function (workbox) { 'use strict';
   }, {
     "url": "manifest.webmanifest",
     "revision": "96b2c5a6e87e8bb89e154aecc6799bbc"
-  }], {});
+  }], {
+    "ignoreURLParametersMatching": [/^portal$/, /^invoice$/, /^utm_/, /^fbclid$/]
+  });
   workbox.cleanupOutdatedCaches();
+  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
+    denylist: [/^\/api\//, /^\/downloads\//, /^\/download-/, /\.(zip|tar\.gz|gz|json)$/i]
+  }));
   workbox.registerRoute(/^https:\/\/fonts\.googleapis\.com\/.*/i, new workbox.CacheFirst({
     "cacheName": "google-fonts-cache",
     plugins: [new workbox.ExpirationPlugin({
