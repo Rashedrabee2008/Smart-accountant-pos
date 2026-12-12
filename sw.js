@@ -69,11 +69,7 @@ if (!self.define) {
 }
 define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
 
-  self.addEventListener('message', event => {
-    if (event.data && event.data.type === 'SKIP_WAITING') {
-      self.skipWaiting();
-    }
-  });
+  self.skipWaiting();
   workbox.clientsClaim();
   /**
    * The precacheAndRoute() method efficiently caches and responds to
@@ -82,43 +78,31 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
    */
   workbox.precacheAndRoute([{
     "url": "pwa-maskable-512x512.png",
-    "revision": null
+    "revision": "2d775b180efd7470b411f67e87c55b6d"
   }, {
     "url": "pwa-512x512.png",
-    "revision": null
-  }, {
-    "url": "pwa-192x192.png",
-    "revision": null
-  }, {
-    "url": "index.html",
-    "revision": null
-  }, {
-    "url": "index-DgIcVJUI.js",
-    "revision": null
-  }, {
-    "url": "index-DcjI0n4p.css",
-    "revision": null
-  }, {
-    "url": "icon.svg",
-    "revision": null
-  }, {
-    "url": "apple-touch-icon.png",
-    "revision": null
-  }, {
-    "url": "apple-touch-icon.png",
-    "revision": "04451cd4705be667a7dcdb47bc2bbdd9"
-  }, {
-    "url": "icon.svg",
-    "revision": "1208bd644562e553da0adcda84ab2cff"
+    "revision": "2d775b180efd7470b411f67e87c55b6d"
   }, {
     "url": "pwa-192x192.png",
     "revision": "bc832424f9b6c5d7be491cff32bd18d5"
   }, {
-    "url": "pwa-512x512.png",
-    "revision": "2d775b180efd7470b411f67e87c55b6d"
+    "url": "index.html",
+    "revision": "a991d7569c64410b589975ceed3e4b43"
   }, {
-    "url": "pwa-maskable-512x512.png",
-    "revision": "2d775b180efd7470b411f67e87c55b6d"
+    "url": "index-G-rQPQNC.css",
+    "revision": null
+  }, {
+    "url": "index-C9sJnHcX.js",
+    "revision": null
+  }, {
+    "url": "icon.svg",
+    "revision": "1208bd644562e553da0adcda84ab2cff"
+  }, {
+    "url": "favicon.ico",
+    "revision": "66b7bfee0a98d719dfcaf6301134be99"
+  }, {
+    "url": "apple-touch-icon.png",
+    "revision": "04451cd4705be667a7dcdb47bc2bbdd9"
   }, {
     "url": "manifest.webmanifest",
     "revision": "96b2c5a6e87e8bb89e154aecc6799bbc"
