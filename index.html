@@ -120,17 +120,10 @@
             e.stopPropagation();
           }
         });
-
-        // Clean up stale dev/preview service workers on AI Studio hosts so links & /downloads/* never resolve to cached stale HTML
-        if ('serviceWorker' in navigator && (window.location.hostname.indexOf('ais-dev-') !== -1 || window.location.hostname.indexOf('ais-pre-') !== -1 || window.location.hostname === 'localhost')) {
-          navigator.serviceWorker.getRegistrations().then(function(regs) {
-            regs.forEach(function(reg) { reg.unregister(); });
-          }).catch(function() {});
-        }
       })();
     </script>
-    <script type="module" crossorigin src="./index-DFW8XjJa.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-CNsddbWI.css">
+    <script type="module" crossorigin src="./index-8Tg49KzI.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-cFboRvzy.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900 font-sans">
     <div id="root"></div>

@@ -1,55 +1,31 @@
 @echo off
-chcp 65001 >nul
-title Smart ERP - Local Server (HTML/CSS/JS)
+setlocal
 cd /d "%~dp0"
 set PORT=4173
-echo ============================================================
-echo   Smart ERP - HTML / CSS / JS Standalone PC Edition
-echo   Starting local server on http://127.0.0.1:%PORT% ...
-echo   Keep this window open while using the app.
-echo ============================================================
-echo.
-start "" "http://127.0.0.1:%PORT%/"
+set URL=http://127.0.0.1:%PORT%/
 
-where python >nul 2>nul
-if %errorlevel%==0 (
+echo ==================================================
+echo   Smart ERP - Standalone HTML / CSS / JS Edition
+echo   Running locally at %URL%
+echo   Keep this window open while using the app.
+echo ==================================================
+echo.
+
+start "" /b cmd /c "ping -n 2 127.0.0.1 >nul & start "" "%URL%""
+
+where py >nul 2>&1
+if %ERRORLEVEL%==0 (
+  py -3 -m http.server %PORT% --bind 127.0.0.1
+  goto :end
+)
+
+where python >nul 2>&1
+if %ERRORLEVEL%==0 (
   python -m http.server %PORT% --bind 127.0.0.1
   goto :end
 )
 
-where py >nul 2>nul
-if %errorlevel%==0 (
-  py -m http.server %PORT% --bind 127.0.0.1
-  goto :end
-)
-
-where node >nul 2>nul
-if %errorlevel%==0 (
-  npx --yes serve -l tcp://127.0.0.1:%PORT% .
-  goto :end
-)
-
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$root = (Get-Location).Path; " ^
-  "$listener = New-Object System.Net.HttpListener; " ^
-  "$listener.Prefixes.Add('http://127.0.0.1:%PORT%/'); " ^
-  "$listener.Start(); " ^
-  "Write-Host 'PowerShell static server running at http://127.0.0.1:%PORT%/ (Press Ctrl+C to stop)'; " ^
-  "$mime = @{'.html'='text/html; charset=utf-8';'.js'='application/javascript; charset=utf-8';'.css'='text/css; charset=utf-8';'.json'='application/json; charset=utf-8';'.webmanifest'='application/manifest+json; charset=utf-8';'.svg'='image/svg+xml';'.png'='image/png';'.ico'='image/x-icon';'.txt'='text/plain; charset=utf-8'}; " ^
-  "while ($listener.IsListening) { " ^
-  "  $ctx = $listener.GetContext(); " ^
-  "  $rel = $ctx.Request.Url.AbsolutePath.TrimStart('/'); " ^
-  "  if ([string]::IsNullOrEmpty($rel)) { $rel = 'index.html' }; " ^
-  "  $fp = Join-Path $root ($rel -replace '/','\'); " ^
-  "  if (-not (Test-Path $fp -PathType Leaf)) { $fp = Join-Path $root 'index.html' }; " ^
-  "  $ext = [System.IO.Path]::GetExtension($fp).ToLowerInvariant(); " ^
-  "  $ct = $mime[$ext]; if (-not $ct) { $ct = 'application/octet-stream' }; " ^
-  "  $bytes = [System.IO.File]::ReadAllBytes($fp); " ^
-  "  $ctx.Response.ContentType = $ct; " ^
-  "  $ctx.Response.ContentLength64 = $bytes.Length; " ^
-  "  $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length); " ^
-  "  $ctx.Response.OutputStream.Close(); " ^
-  "}"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$root=(Get-Location).Path; $l=New-Object System.Net.HttpListener; $l.Prefixes.Add('http://127.0.0.1:%PORT%/'); $l.Start(); Write-Host 'Server running at http://127.0.0.1:%PORT%/ (Press Ctrl+C to stop)'; $mime=@{'.html'='text/html; charset=utf-8';'.js'='application/javascript; charset=utf-8';'.mjs'='application/javascript; charset=utf-8';'.css'='text/css; charset=utf-8';'.json'='application/json; charset=utf-8';'.webmanifest'='application/manifest+json; charset=utf-8';'.png'='image/png';'.jpg'='image/jpeg';'.jpeg'='image/jpeg';'.svg'='image/svg+xml';'.ico'='image/x-icon';'.woff2'='font/woff2';'.woff'='font/woff';'.txt'='text/plain; charset=utf-8'}; while($l.IsListening){ $c=$l.GetContext(); $p=[System.Uri]::UnescapeDataString($c.Request.Url.AbsolutePath.TrimStart('/')); if([string]::IsNullOrWhiteSpace($p)){$p='index.html'}; $rel=$p -replace '/','\'; $f=[System.IO.Path]::GetFullPath((Join-Path $root $rel)); if(-not $f.StartsWith($root) -or -not (Test-Path $f -PathType Leaf)){ if(-not [System.IO.Path]::HasExtension($p)){$f=Join-Path $root 'index.html'} }; if(Test-Path $f -PathType Leaf){ $ext=[System.IO.Path]::GetExtension($f).ToLowerInvariant(); $ct=if($mime.ContainsKey($ext)){$mime[$ext]}else{'application/octet-stream'}; $b=[System.IO.File]::ReadAllBytes($f); $c.Response.ContentType=$ct; $c.Response.ContentLength64=$b.Length; $c.Response.OutputStream.Write($b,0,$b.Length) }else{ $c.Response.StatusCode=404 }; $c.Response.Close() }"
 
 :end
 pause

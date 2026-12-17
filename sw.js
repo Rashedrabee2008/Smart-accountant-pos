@@ -67,7 +67,7 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
+define(['./workbox-8d0d8005'], (function (workbox) { 'use strict';
 
   self.skipWaiting();
   workbox.clientsClaim();
@@ -87,12 +87,12 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "bc832424f9b6c5d7be491cff32bd18d5"
   }, {
     "url": "index.html",
-    "revision": "79d5cd7bf17c388952e995d1e77949d5"
+    "revision": "1285182b455934cd86ee6815e2d1132c"
   }, {
-    "url": "index-DFW8XjJa.js",
+    "url": "index-cFboRvzy.css",
     "revision": null
   }, {
-    "url": "index-CNsddbWI.css",
+    "url": "index-8Tg49KzI.js",
     "revision": null
   }, {
     "url": "icon.svg",
@@ -113,6 +113,34 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
     denylist: [/^\/api\//, /^\/downloads\//, /^\/download-/, /\.(zip|tar\.gz|gz|json)$/i]
   }));
+  workbox.registerRoute(({
+    request,
+    sameOrigin,
+    url
+  }) => sameOrigin && request.mode === "navigate" && !url.pathname.startsWith("/api/") && !url.pathname.startsWith("/downloads/") && !url.pathname.startsWith("/download-") && !/\.(zip|tar\.gz|gz|json)$/i.test(url.pathname), new workbox.NetworkFirst({
+    "cacheName": "erp-pages-cache-v1",
+    "networkTimeoutSeconds": 3,
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 30,
+      maxAgeSeconds: 2592000
+    }), new workbox.CacheableResponsePlugin({
+      statuses: [0, 200]
+    })]
+  }), 'GET');
+  workbox.registerRoute(({
+    request,
+    sameOrigin,
+    url
+  }) => sameOrigin && request.mode !== "navigate" && !url.pathname.startsWith("/api/") && !url.pathname.startsWith("/downloads/") && !url.pathname.startsWith("/download-") && !/\.(zip|tar\.gz|gz)$/i.test(url.pathname), new workbox.NetworkFirst({
+    "cacheName": "erp-app-runtime-v1",
+    "networkTimeoutSeconds": 3,
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 600,
+      maxAgeSeconds: 2592000
+    }), new workbox.CacheableResponsePlugin({
+      statuses: [0, 200]
+    })]
+  }), 'GET');
   workbox.registerRoute(/^https:\/\/fonts\.googleapis\.com\/.*/i, new workbox.CacheFirst({
     "cacheName": "google-fonts-cache",
     plugins: [new workbox.ExpirationPlugin({
